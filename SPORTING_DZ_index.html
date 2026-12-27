@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPORTING DZ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f3f3;color:#111}
+header{background:#111;color:#fff;text-align:center;padding:22px;font-size:26px;font-weight:bold}
+.container{max-width:480px;margin:25px auto;padding:15px}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 3px 15px #ddd}
+.product-image{width:100%;height:300px;object-fit:cover;background:#eee}
+.content{padding:20px}
+h2{text-align:center}
+.price{text-align:center;color:#e63946;font-size:28px;font-weight:bold;margin:15px}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:16px;background:#fff}
+button{width:100%;padding:16px;background:#111;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:bold;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.6}
+.note{text-align:center;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<header>SPORTING DZ</header>
+<div class="container">
+  <div class="card">
+    <img class="product-image" src="https://placehold.co/600x600?text=SPORTING+DZ" alt="صورة المنتج">
+    <div class="content">
+      <h2>منتج تجريبي</h2>
+      <div class="price">4500 دج</div>
+      <p style="text-align:center">اطلب الآن والتوصيل حتى لباب دارك 🚚</p>
+      <form id="orderForm">
+        <input name="name" placeholder="الاسم واللقب" required>
+        <input name="phone" type="tel" placeholder="رقم الهاتف" required>
+        <select name="wilaya" required>
+          <option value="">اختر الولاية</option>
+          <option>تيزي وزو</option><option>الجزائر</option><option>بومرداس</option>
+          <option>البليدة</option><option>وهران</option><option>سطيف</option>
+        </select>
+        <input name="commune" placeholder="البلدية" required>
+        <textarea name="address" placeholder="العنوان بالتفصيل" required></textarea>
+        <input name="quantity" type="number" min="1" value="1" required>
+        <button type="submit" id="btn">اطلب الآن</button>
+      </form>
+      <p class="note">الدفع عند الاستلام ❤️</p>
+    </div>
+  </div>
+</div>
+<script>
+const SCRIPT_URL = "ضع_رابط_التطبيق_هنا";
+
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("btn");
+  if (SCRIPT_URL.includes("ضع_رابط")) {
+    alert("مازال ربط Google Sheets");
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "جاري الإرسال...";
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(Object.fromEntries(new FormData(this)))
+    });
+    alert("تم إرسال الطلبية ❤️");
+    this.reset();
+  } catch (err) {
+    alert("حدث خطأ، حاول مجددا");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "اطلب الآن";
+  }
+});
+</script>
+</body>
+</html>
